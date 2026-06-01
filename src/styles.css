@@ -1,0 +1,260 @@
+:root {
+  color: #f7f4ec;
+  background: #111418;
+  font-family:
+    Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+}
+
+#museum-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #111418;
+}
+
+.museum-panel {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: min(360px, calc(100vw - 40px));
+  max-height: calc(100vh - 40px);
+  padding: 16px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 8px;
+  background: rgb(17 20 24 / 76%);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(18px);
+  overflow: auto;
+}
+
+.brand {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 6px;
+  color: #f1c365;
+  background: #26313a;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.brand p,
+.kicker {
+  margin-top: 4px;
+  color: #aeb8c4;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.load-status {
+  margin: 0 0 12px;
+  color: #d4bd83;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.exhibit-list {
+  display: grid;
+  gap: 8px;
+}
+
+.exhibit-button {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 7px;
+  color: #f7f4ec;
+  background: rgb(255 255 255 / 7%);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.exhibit-button:hover,
+.exhibit-button.active {
+  border-color: rgb(241 195 101 / 70%);
+  background: rgb(241 195 101 / 15%);
+}
+
+.exhibit-button:active {
+  transform: translateY(1px);
+}
+
+.swatch {
+  width: 12px;
+  height: 36px;
+  border-radius: 5px;
+  background: var(--accent);
+}
+
+.exhibit-name {
+  display: block;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.exhibit-hall {
+  display: block;
+  margin-top: 4px;
+  color: #aeb8c4;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.toolbar {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.icon-button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 7px;
+  color: #f7f4ec;
+  background: rgb(17 20 24 / 72%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 24%);
+  backdrop-filter: blur(18px);
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.icon-button:hover,
+.icon-button.active {
+  border-color: rgb(91 182 181 / 75%);
+  background: rgb(91 182 181 / 18%);
+}
+
+.info-card {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: min(360px, calc(100vw - 40px));
+  padding: 16px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 8px;
+  background: rgb(17 20 24 / 78%);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(18px);
+}
+
+.info-card h2 {
+  margin-top: 4px;
+  font-size: 21px;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+.info-card p:last-child {
+  margin-top: 8px;
+  color: #d4dae0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  .museum-panel {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 38vh;
+    padding: 12px;
+  }
+
+  .brand {
+    margin-bottom: 10px;
+  }
+
+  .exhibit-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exhibit-button {
+    min-height: 48px;
+    padding: 9px;
+  }
+
+  .exhibit-hall {
+    display: none;
+  }
+
+  .toolbar {
+    top: auto;
+    right: 12px;
+    bottom: 66px;
+  }
+
+  .info-card {
+    left: 12px;
+    right: auto;
+    bottom: 120px;
+    width: calc(100vw - 24px);
+    padding: 12px;
+  }
+
+  .info-card h2 {
+    font-size: 17px;
+  }
+
+  .info-card p:last-child {
+    display: none;
+  }
+}

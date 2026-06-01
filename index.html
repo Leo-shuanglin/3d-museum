@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="一个把 Echo 世界文物模型陈列进开源 3D 博物馆场地的代码项目。" />
+    <link rel="icon" href="/echo/icons/icon.svg" type="image/svg+xml" />
+    <title>3D 世界文物馆</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="museum-canvas" aria-label="3D 世界文物馆场景"></canvas>
+      <aside class="museum-panel" aria-label="藏品导航">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">◆</span>
+          <div>
+            <h1>3D 世界文物馆</h1>
+            <p id="current-hall">53 件展品陈列中</p>
+          </div>
+        </div>
+        <p class="load-status" id="load-status">正在整理展厅模型...</p>
+        <div class="exhibit-list" id="exhibit-list"></div>
+      </aside>
+      <div class="toolbar" aria-label="场景工具">
+        <a class="icon-button" href="/echo/index.html" title="查看原 Echo 导出馆">↗</a>
+        <button id="tour-toggle" class="icon-button" type="button" title="自动巡展">▶</button>
+        <button id="light-toggle" class="icon-button" type="button" title="切换灯光">◐</button>
+        <button id="reset-view" class="icon-button" type="button" title="总览展厅">⌂</button>
+      </div>
+      <section class="info-card" id="info-card" aria-live="polite">
+        <p class="kicker">世界文物 · 馆内陈列</p>
+        <h2 id="info-title">正在布展</h2>
+        <p id="info-copy">Echo 世界馆中的真实模型正在按分馆摆入 3D 博物馆展台。</p>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
